@@ -12,19 +12,12 @@
   ],
   "routes": [
     {
-      "src": "/api/info/(.*)",
-      "dest": "/api/info/$1"
-    },
-    {
       "src": "/api/(.*)",
       "dest": "/api/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/public/$1"
+      "dest": "/api/[shortCode].js"
     }
-  ],
-  "env": {
-    "NODE_ENV": "production"
-  }
+  ]
 }

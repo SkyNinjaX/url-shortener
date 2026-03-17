@@ -14,10 +14,11 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { shortCode } = req.query;
+  // Extract shortCode from URL path (e.g., /abc123 -> abc123)
+  const shortCode = req.query.shortCode || req.url.replace(/^\/|\/$/g, '').split('/').pop();
 
-  if (!shortCode) {
-    return res.status(400).json({ error: 'Short code is required' });
+  if (!shortCode || shortCode === 'api') {
+    return res.status(404).json({ error: 'Not found' });
   }
 
   try {
